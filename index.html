@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>For Someone Special ❤️</title>
+    <style>
+        body {
+            background: linear-gradient(to right, #ff9a9e, #fad0c4);
+            text-align: center;
+            font-family: Arial, sans-serif;
+            margin-top: 100px;
+            overflow: hidden;
+        }
+
+        h1 {
+            color: white;
+            font-size: 40px;
+        }
+
+        button {
+            padding: 15px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            margin: 10px;
+            cursor: pointer;
+        }
+
+        #showBtn {
+            background-color: #ff4d6d;
+            color: white;
+        }
+
+        #funBtn {
+            background-color: #333;
+            color: white;
+        }
+
+        #message {
+            display: none;
+            margin-top: 30px;
+            font-size: 20px;
+            color: black;
+            background-color: white;
+            padding: 20px;
+            border-radius: 15px;
+            width: 70%;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        /* Floating hearts */
+        .heart {
+            position: fixed;
+            bottom: -10px;
+            color: red;
+            font-size: 20px;
+            animation: floatUp 5s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-800px); opacity: 0; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>For You ❤️</h1>
+
+    <button id="showBtn" onclick="startTyping()">Click Me 💌</button>
+    <button id="funBtn" onclick="funClick()">Do NOT Click 😏</button>
+
+    <div id="message"></div>
+
+    <script>
+        const text = [
+            "Pankaj,",
+            "I know you’ve been clear about not wanting a relationship right now, and I truly respect that. I’m not saying this to change your mind or expect anything from you… I just want you to know how I feel.",
+            "You’re really special to me. The way you are, the way you think, even the little things about you—they mean more to me than I can explain. Being around you, even in small moments, has always felt nice in a way that’s hard to put into words.",
+            "I don’t need anything in return. I just wanted you to know that you are cared for, deeply and genuinely. Even if it’s just from my side, I hope you always feel valued, appreciated, and never alone.",
+            "And no matter what, I’ll always wish the best for you—because you truly deserve that.",
+            "With love, Vanshika ❤️"
+        ];
+
+        let i = 0;
+        let j = 0;
+        let currentText = "";
+        let isTyping = false;
+
+        function startTyping() {
+            document.getElementById("message").style.display = "block";
+            if (!isTyping) {
+                isTyping = true;
+                typeLine();
+            }
+        }
+
+        function typeLine() {
+            if (i < text.length) {
+                if (j < text[i].length) {
+                    currentText += text[i].charAt(j);
+                    document.getElementById("message").innerHTML = currentText;
+                    j++;
+                    setTimeout(typeLine, 25);
+                } else {
+                    currentText += "<br>";
+                    i++;
+                    j = 0;
+                    setTimeout(typeLine, 300);
+                }
+            }
+        }
+
+        function funClick() {
+            alert("I told you not to click 😄💔");
+        }
+
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "💖";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = Math.random() * 20 + 10 + "px";
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        setInterval(createHeart, 300);
+    </script>
+
+</body>
+</html>
